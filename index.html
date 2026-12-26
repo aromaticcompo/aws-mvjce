@@ -3,14 +3,770 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AWS Student Builder Group at MVJCE</title>
-  <link rel="canonical" href="https://aromaticcompo.github.io/aws-mvjce/official-take-9.html">
-  <script>
-    location.replace('official-take-9.html' + location.search + location.hash);
-  </script>
-  <meta http-equiv="refresh" content="0;url=official-take-9.html">
+  <meta name="theme-color" content="#fbfaf7">
+  <title>AWS@MVJCE | AWS Student Builder Group</title>
+  <meta name="description" content="AWS@MVJCE is the AWS Student Builder Group at MVJ College of Engineering, Bengaluru.">
+  <style>
+    @font-face { font-family: Figtree; src: url("fonts/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+    :root {
+      --paper: #fbfaf7;
+      --ink: #171b1e;
+      --muted: #596168;
+      --orange: #e87500;
+      --line: #cfcec7;
+      --gutter: clamp(42px, 7.5vw, 130px);
+      --header: 68px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.55 Figtree, sans-serif; }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-underline-offset: .24em; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+    [id] { scroll-margin-top: calc(var(--header) + 22px); }
+    .wrap { max-width: 1540px; width: 100%; margin-inline: auto; padding-inline: var(--gutter); }
+    .skip { position: fixed; top: 8px; left: 10px; z-index: 4; padding: 8px 12px; background: var(--paper); transform: translateY(-150%); }
+    .skip:focus { transform: none; }
+    .header { position: sticky; z-index: 3; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); }
+    .header-inner { min-height: var(--header); display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .brand { font-size: 1.18rem; font-weight: 800; letter-spacing: -.035em; text-decoration: none; }
+    .nav { display: flex; align-items: center; gap: clamp(16px,2.4vw,36px); }
+    .nav a { display: inline-flex; align-items: center; min-height: 42px; font-size: 1rem; text-decoration: none; font-weight: 650; }
+    .nav a:hover, .nav a[aria-current="location"] { text-decoration: underline; text-decoration-color: var(--orange); }
+    .button { display: inline-flex; align-items: center; min-height: 46px; padding: 8px 15px; border: 1px solid var(--ink); border-radius: 4px; background: var(--ink); color: var(--paper); font-size: 1rem; font-weight: 700; text-decoration: none; }
+    .button:hover:not(:focus-visible) { outline: 1px solid var(--orange); outline-offset: 3px; }
+    .menu, .nav .phone-follow { display: none; }
+
+    main { position: relative; isolation: isolate; }
+    .circuit { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: clip; }
+    .trace { fill: none; stroke: var(--orange); stroke-width: 1.15; stroke-opacity: .67; stroke-linejoin: round; }
+    .trace.secondary { stroke-opacity: .43; }
+    .pad, .packet { fill: var(--orange); }
+    .pad { fill-opacity: .75; }
+    .hero {
+      min-height: min(660px, calc(100svh - var(--header)));
+      display: grid;
+      grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr);
+      align-items: center;
+      gap: clamp(20px,3vw,54px);
+      padding-block: 35px 67px;
+    }
+    .intro { container-type: inline-size; }
+    h1 { font-size: clamp(2.3rem,17.1cqw,6.45rem); font-weight: 750; line-height: .96; letter-spacing: -.068em; }
+    h1 span { display: block; }
+    .lede { max-width: 39ch; margin-top: clamp(15px,2vw,24px); color: var(--muted); font-size: clamp(1.125rem,4.2cqw,1.3125rem); line-height: 1.48; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; margin-top: 21px; }
+    .text-link { font-weight: 700; font-size: 1rem; }
+    .text-link:hover, summary:hover { text-decoration: underline; text-decoration-color: var(--orange); }
+    .rack-stage { position: relative; align-self: stretch; min-height: 340px; margin: 0 -12px 0 -16px; }
+    .rack-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .rack-stage .webgl { opacity: 0; }
+    .rack-stage.ready .webgl { opacity: 1; }
+    .rack-stage.ready .fallback { visibility: hidden; }
+    .boot-status { position: absolute; right: 9px; top: 3px; color: var(--muted); font-size: .9375rem; }
+
+    .chapter { padding-block: clamp(32px,3.8vw,60px); }
+    h2 { font-size: clamp(2.05rem,3.45vw,3.65rem); line-height: 1.06; letter-spacing: -.03em; font-weight: 720; }
+    .split { display: grid; grid-template-columns: minmax(0,.81fr) minmax(0,1.19fr); gap: clamp(20px,5.5vw,90px); }
+    .measure { max-width: 55ch; color: var(--muted); font-size: clamp(1.125rem,1.48vw,1.25rem); }
+    .events .measure { margin-top: 12px; }
+    .roster { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px 27px; padding: 0; margin: 20px 0 0; }
+    .roster dt { font-size: clamp(1.2rem,2.05vw,1.85rem); font-weight: 720; line-height: 1.12; letter-spacing: -.024em; }
+    .roster dd { margin: 6px 0 0; color: var(--muted); }
+    details { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; font-weight: 700; padding-block: 10px; }
+    details:first-child summary { padding-top: 0; }
+    details p { padding-bottom: 14px; color: var(--muted); }
+    .join { position: relative; margin-top: clamp(22px,3vw,48px); color: var(--paper); }
+    .join::before { content: ""; position: absolute; z-index: -2; inset: 0; background: var(--ink); }
+    .join .measure { margin-top: 12px; color: var(--paper); }
+    .join .button { margin-top: 18px; background: var(--orange); color: var(--ink); border-color: var(--orange); }
+    .join .button.arrived:not(:focus-visible) { outline: 2px solid var(--orange); outline-offset: 4px; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 22px; }
+    @keyframes settle { from { transform: translateY(6px); } to { transform: none; } }
+    .chapter.entered .section-inner { animation: settle .42s ease-out both; }
+
+    @media (max-width: 870px) {
+      :root { --header: 60px; --gutter: clamp(27px,6.5vw,58px); }
+      .menu { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 5px 13px; font-weight: 650; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); }
+      .header-follow { display: none; }
+      .nav {
+        display: none;
+        position: absolute;
+        inset: 100% 0 auto;
+        max-height: calc(100vh - var(--header) - 1px);
+        max-height: calc(100dvh - var(--header) - 1px);
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        padding: 8px var(--gutter) 18px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+      }
+      .header.open .nav { display: grid; gap: 1px; }
+      .nav .phone-follow { display: inline-flex; margin-top: 8px; justify-self: start; }
+      .hero { min-height: auto; grid-template-columns: minmax(0,1fr); gap: 12px; padding-block: 28px 49px; }
+      .intro { max-width: 430px; }
+      .rack-stage { min-height: 0; aspect-ratio: 1.64; width: min(100% + 24px, 665px); margin: 0 -12px; justify-self: center; }
+      .split { grid-template-columns: minmax(0,1fr); gap: 15px; }
+      .roster { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+
+    @media (max-width: 370px) {
+      h1 { font-size: clamp(2.3rem,16.3cqw,3rem); }
+      .actions { column-gap: 13px; }
+      .actions .button { padding-inline: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
 </head>
 <body>
-  <a href="official-take-9.html">Open the AWS@MVJCE homepage</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">AWS@MVJCE</a>
+      <button class="menu" type="button" aria-controls="sections" aria-expanded="false">Menu</button>
+      <nav class="nav" id="sections" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#events">Events</a>
+        <a href="#team">Team</a>
+        <a href="#questions">Questions</a>
+        <a class="button phone-follow" href="https://www.instagram.com/awsmvjce/">Follow us on Instagram</a>
+      </nav>
+      <a class="button header-follow" href="https://www.instagram.com/awsmvjce/">Follow us on Instagram</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <svg class="circuit" aria-hidden="true"></svg>
+    <section class="hero wrap" id="top">
+      <div class="intro">
+        <h1><span>Students.</span> <span>Cloud.</span> <span>Real impact.</span></h1>
+        <p class="lede">AWS@MVJCE is the AWS Student Builder Group at MVJ College of Engineering, Bengaluru. We learn cloud computing by building useful things together.</p>
+        <div class="actions">
+          <a class="button" href="#about">About the club</a>
+          <a class="text-link" href="#questions">Common questions</a>
+        </div>
+      </div>
+      <div class="rack-stage" aria-hidden="true">
+        <canvas class="fallback"></canvas>
+        <canvas class="webgl"></canvas>
+        <p class="boot-status" hidden>Starting the racks…</p>
+      </div>
+    </section>
+
+    <section class="chapter about" id="about">
+      <div class="wrap"><div class="section-inner split">
+        <h2 tabindex="-1">Why the club exists</h2>
+        <p class="measure">Cloud skills are easier to learn by making something and explaining it to someone else. We start with the basics, try things out, and share what we learn. Beginners are welcome, and there's no fee.</p>
+      </div></div>
+    </section>
+    <section class="chapter events" id="events">
+      <div class="wrap"><div class="section-inner">
+        <h2 tabindex="-1">Events</h2>
+        <p class="measure">No events announced yet. We'll post them on <a href="https://www.instagram.com/awsmvjce/">Instagram</a>.</p>
+      </div></div>
+    </section>
+    <section class="chapter" id="team">
+      <div class="wrap"><div class="section-inner">
+        <h2 tabindex="-1">Team</h2>
+        <dl class="roster">
+          <div><dt>Mohammed Sahif</dt><dd>President</dd></div>
+          <div><dt>C Varun</dt><dd>Vice President</dd></div>
+          <div><dt>Srikant</dt><dd>Tech Lead</dd></div>
+          <div><dt>Shashank Gowda</dt><dd>PR Lead</dd></div>
+        </dl>
+      </div></div>
+    </section>
+    <section class="chapter" id="questions">
+      <div class="wrap"><div class="section-inner split">
+        <h2 tabindex="-1">Questions</h2>
+        <div>
+          <details><summary>How do I join?</summary><p>Joining isn't open yet. We'll post on Instagram when it is.</p></details>
+          <details><summary>Do I need experience?</summary><p>No. Beginners are welcome.</p></details>
+          <details><summary>Is there a fee?</summary><p>No.</p></details>
+          <details><summary>Is this club run by AWS?</summary><p>No, students run it. AWS doesn't sponsor or endorse us.</p></details>
+        </div>
+      </div></div>
+    </section>
+    <section class="chapter join" id="join">
+      <div class="wrap"><div class="section-inner">
+        <h2 tabindex="-1">Joining isn't open yet.</h2>
+        <p class="measure">Follow us and you'll see it when it opens.</p>
+        <a class="button" href="https://www.instagram.com/awsmvjce/">Follow us on Instagram</a>
+      </div></div>
+    </section>
+  </main>
+
+  <footer><p class="wrap">AWS is a trademark of Amazon.com, Inc. or its affiliates.</p></footer>
+
+  <script>
+    const header = document.querySelector('.header');
+    const menu = document.querySelector('.menu');
+    const navLinks = [...header.querySelectorAll('.nav a[href^="#"]')];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    function setMenu(open) {
+      header.classList.toggle('open', open);
+      menu.setAttribute('aria-expanded', String(open));
+    }
+    menu.addEventListener('click', () => setMenu(!header.classList.contains('open')));
+    matchMedia('(max-width: 870px)').addEventListener('change', () => setMenu(false));
+    addEventListener('keydown', event => {
+      if (event.key === 'Escape' && header.classList.contains('open')) { setMenu(false); menu.focus(); }
+    });
+    function updateNav() {
+      navLinks.forEach(link => {
+        if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    navLinks.forEach(link => link.addEventListener('click', () => {
+      setMenu(false);
+      document.getElementById(link.hash.slice(1)).querySelector('h2').focus({preventScroll: true});
+    }));
+    addEventListener('hashchange', updateNav);
+    updateNav();
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" async></script>
+  <script>
+    (() => {
+      const stage = document.querySelector('.rack-stage');
+      const status = document.querySelector('.boot-status');
+      const main = document.querySelector('main');
+      const hero = document.querySelector('.hero');
+      const fallback = stage.querySelector('.fallback');
+      const webgl = stage.querySelector('.webgl');
+      const circuit = document.querySelector('.circuit');
+      const joinButton = document.querySelector('.join .button');
+      const context = fallback.getContext('2d');
+      const racks = [
+        {x:-2.4, y:3.78, z:0, units:[3,2,2,1,1,2,1,2,2], layout:0},
+        {x:-.8, y:3.78, z:0, units:[2,1,1,2,2,1,1,2,2,1,1,2,2], layout:1},
+        {x:.8, y:3.78, z:0, units:[2,1,1,2,2,2,1,1,2,1,1,2,2,2], layout:2},
+        {x:2.4, y:3.78, z:0, units:[3,1,1,2,2,1,2,1,1,2,2], layout:3}
+      ];
+      const depth = 1.03;
+      const panelWidth = .99;
+      const cabinetWidth = 1.27;
+      const cameraPosition = [4.1,4.65,16.3];
+      const cameraTarget = [.02,1.94,.04];
+      const mats = {
+        shell:'#22282c', roof:'#32393e', side:'#272d32', edge:'#41494e',
+        inset:'#1d2428', foot:'#252c2f', brace:'#41494c'
+      };
+      const shades = {shell:['#23292d','#3a4247','#525c60'], roof:['#353e43','#485056','#626c70'], side:['#283036','#454e54','#59656b'], edge:['#495157','#515d64','#798489'], inset:['#192024','#263036','#42494d'], foot:['#22292d','#2d363a','#3e484d'], brace:['#3a4449','#454e55','#626e73']};
+      const model = [];
+      let lit = true, width = 0, height = 0, ratio = 1, focal = 1;
+      let renderer, camera, scene, faceMaps = [], faceMaterials = [], gpuReady = false;
+      let initialized = false, stageVisible = false, tracePaths = [], pulseFrame = 0, mainTrace;
+      let joinPlayed = false, joinFrame = 0, joinTimer = 0, joinSignal;
+      const visiblePaths = new Set();
+
+      const sub = (a,b) => a.map((n,i)=>n-b[i]);
+      const dot = (a,b) => a.reduce((sum,n,i)=>sum+n*b[i],0);
+      const normalize = v => { const length=Math.hypot(...v); return v.map(n=>n/length); };
+      const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+      const forward = normalize(sub(cameraTarget,cameraPosition));
+      const right = normalize(cross(forward,[0,1,0]));
+      const up = cross(right,forward);
+      const distance = Math.hypot(...sub(cameraPosition,cameraTarget));
+
+      function project(point) {
+        const d=sub(point,cameraPosition), z=dot(d,forward);
+        return [width/2+dot(d,right)*focal/z,height/2-dot(d,up)*focal/z,z];
+      }
+
+      function box(x,y,z,w,h,d,material) {
+        model.push({x,y,z,w,h,d,material});
+      }
+
+      racks.forEach(({x,y,z}) => {
+        box(x,y/2+.11,z,cabinetWidth,y,depth,'shell');
+        box(x,y+.105,z,cabinetWidth+.024,.07,depth+.025,'roof');
+        for (let vent=0;vent<9;vent++) {
+          box(x-.35+vent*.088,y+.138,z-.23,.045,.006,.26,'inset');
+        }
+        box(x,.15,z,cabinetWidth+.026,.13,depth+.03,'foot');
+        const edgeZ=z+depth/2+.019;
+        [-1,1].forEach(sign => {
+          box(x+sign*.566,y/2+.105,edgeZ,.095,y-.11,.048,'edge');
+          box(x+sign*.497,y/2+.105,edgeZ+.022,.024,y-.18,.032,'inset');
+          box(x+sign*.455,.085,z+.35,.2,.17,.22,'foot');
+          box(x+sign*.455,.085,z-.35,.2,.17,.22,'foot');
+        });
+        box(x,y+.027,edgeZ,1.13,.075,.05,'edge');
+        box(x,.242,edgeZ,1.13,.081,.05,'edge');
+        const side=x+cabinetWidth/2;
+        box(side+.01,y*.54,z+.04,.026,y*.75,.80,'side');
+        box(side+.029,y*.55,z+.35,.019,y*.72,.012,'brace');
+        box(side+.034,y*.58,z-.32,.026,.13,.024,'edge');
+        box(side+.034,y*.58+.054,z-.32,.026,.022,.13,'edge');
+        box(side+.034,y*.58-.054,z-.32,.026,.022,.13,'edge');
+        for (let k=0;k<8;k++) box(side+.019,y*.77+k*.044,z+.01,.018,.014,.47,'inset');
+
+      });
+
+      function plateRows(rack) {
+        const height=Math.round(384*(rack.y-.31)/panelWidth);
+        const pitch=(height-24)/rack.units.reduce((sum,unit)=>sum+unit,0);
+        let y=10;
+        return rack.units.map((unit,index)=>{
+          const row={unit,index,y,ht:unit*pitch-3,variant:(index+rack.layout*2)%7};
+          y+=unit*pitch;
+          return row;
+        });
+      }
+
+      function makeCable(rack, rowIndex, port, offset) {
+        const row=plateRows(rack)[rowIndex];
+        const texHeight=Math.round(384*(rack.y-.31)/panelWidth);
+        const x=rack.x-panelWidth/2+panelWidth*(178.5+port*19)/384;
+        const y=rack.y-.015-(rack.y-.31)*(row.y+row.ht*.52)/texHeight;
+        const z=rack.z+depth/2+.011;
+        const endX=rack.x+.35+offset;
+        const endZ=z+.31+offset;
+        return [
+          [x,y,z],[x,y,z+.12],[x+.09,y-.07,z+.21],
+          [endX-.08,y-.17,z+.25],[endX,y-.35,z+.20],
+          [endX+.024,.59,z+.162],[endX,.24,z+.187],[endX,.026,endZ]
+        ];
+      }
+
+      const cables=[
+        makeCable(racks[1],3,1,-.068),
+        makeCable(racks[1],3,3,.035),
+        makeCable(racks[2],1,2,-.01)
+      ];
+      // Cable guides are recessed against the frame at the bottom of the plugged racks.
+      for (const rack of racks.slice(1,3)) {
+        const x=rack.x+.415;
+        box(x,.545,rack.z+.606,.19,.085,.19,'inset');
+        box(x,.55,rack.z+.735,.185,.049,.033,'brace');
+      }
+
+      function faceTexture(rack, on) {
+        const canvas=document.createElement('canvas');
+        canvas.width=384;
+        canvas.height=Math.round(384*(rack.y-.31)/panelWidth);
+        const c=canvas.getContext('2d'), w=canvas.width, h=canvas.height;
+        function rect(color,x,y,width,height) { c.fillStyle=color; c.fillRect(x,y,width,height); }
+        function led(color,x,y,radius) {
+          c.fillStyle=on?color:'#353d40';
+          c.beginPath(); c.arc(x,y,radius,0,Math.PI*2); c.fill();
+        }
+        function screw(x,y) {
+          c.fillStyle='#62696a';
+          c.beginPath(); c.arc(x,y,3.8,0,Math.PI*2); c.fill();
+          rect('#282f31',x-2.4,y-.6,4.8,1.2);
+          rect('#282f31',x-.6,y-2.4,1.2,4.8);
+        }
+        function vents(x,y,vw,vh) {
+          rect('#232b2e',x,y,vw,vh);
+          for (let row=0;row<Math.floor(vh/8);row++) {
+            for (let col=0;col<Math.floor(vw/9);col++) {
+              const shift=row%2?3:0;
+              c.fillStyle=(row+col)%5===0?'#384245':'#121a1e';
+              c.beginPath(); c.arc(x+5+col*9+shift,y+4.5+row*8,2.1,0,Math.PI*2); c.fill();
+            }
+          }
+        }
+        rect('#272e32',0,0,w,h);
+        rect('#566063',2,0,3,h);
+        rect('#11191c',7,0,5,h);
+        rect('#131b20',w-13,0,5,h);
+        rect('#50595d',w-5,0,3,h);
+
+        plateRows(rack).forEach(({unit,index,y,ht,variant})=>{
+          rect('#181f22',13,y,w-26,ht);
+          rect('#333c40',23,y+4,w-46,ht-8);
+          rect('#788082',24,y+4,w-48,1);
+          rect('#20282b',24,y+ht-5,w-48,1.5);
+          screw(19,y+ht/2);
+          screw(w-19,y+ht/2);
+
+          if (unit===3 || variant===2 || variant===6) {
+            rect('#454e52',26,y+7,w-52,ht-14);
+            vents(36,y+11,w-(unit===3?72:120),ht-22);
+            if (unit!==3) {
+              rect('#293338',w-76,y+ht*.29,34,ht*.42);
+              if (index%2===0) led('#ffab58',w-64,y+ht*.48,4.1);
+              if (index%3!==0) led('#f7f3e8',w-50,y+ht*.48,3.8);
+            }
+          } else if (variant===0 || variant===4) {
+            const count=unit===1?8:6;
+            const bay=(w-103)/count;
+            rect('#4e585c',29,y+7,w-58,ht-14);
+            for (let j=0;j<count;j++) {
+              const bx=35+j*bay;
+              rect('#202a2e',bx,y+10,bay-3,ht-20);
+              rect('#566268',bx+3,y+13,bay-9,3);
+              rect('#788489',bx+4,y+ht-18,bay-11,6);
+              rect('#202a2e',bx+7,y+ht-16,bay-17,2);
+              if ((j+index)%3===0) led(j%2?'#ff9b38':'#f1f0e2',bx+bay-10,y+ht*.43,3.9);
+            }
+            rect('#303c41',w-60,y+ht*.32,21,ht*.35);
+            led('#f5a653',w-51,y+ht*.51,4);
+          } else {
+            rect('#717978',29,y+7,w-58,ht-14);
+            rect('#8c9593',29,y+8,w-58,1.8);
+            for (let line=11;line<ht-8;line+=3) {
+              rect(line%2?'#697370':'#798481',30,y+line,w-60,.75);
+            }
+            vents(39,y+12,variant===5?112:158,ht-24);
+            const bx=variant===5?164:218;
+            const count=variant===5?7:4;
+            for (let j=0;j<count;j++) {
+              const px=bx+8+j*19, py=y+ht*.39;
+              rect('#9ca6a2',px-1,py-1,15,ht*.26);
+              rect('#172326',px,py,13,ht*.23);
+              rect('#495659',px+2,py+1,9,1.8);
+            }
+            if (index%4!==1) led('#ff9c40',w-48,y+ht*.38,4.4);
+            if (index%3===0) led('#fffbef',w-48,y+ht*.65,3.7);
+          }
+          if (index%3===0 && ht>35) {
+            rect('#4e585b',29,y+11,4,ht-22);
+            rect('#171f21',30,y+14,2,ht-28);
+          }
+        });
+        return canvas;
+      }
+
+      function drawFace(c, image, a,b,d) {
+        c.save();
+        c.transform((b[0]-a[0])/image.width,(b[1]-a[1])/image.width,
+          (d[0]-a[0])/image.height,(d[1]-a[1])/image.height,a[0],a[1]);
+        c.drawImage(image,0,0);
+        c.restore();
+      }
+
+      function paintFallback() {
+        if (!context || !width || gpuReady) return;
+        const c=context;
+        c.setTransform(ratio,0,0,ratio,0,0);
+        c.clearRect(0,0,width,height);
+        for (const rack of racks) {
+          const [sx,sy]=project([rack.x,.015,rack.z+.04]);
+          const u=focal/distance;
+          c.save();
+          c.translate(sx+u*.06,sy);
+          c.rotate(-.08);
+          c.scale(u*1.17,u*.4);
+          const shade=c.createRadialGradient(0,0,0,0,0,1);
+          shade.addColorStop(0,'#1c241d55'); shade.addColorStop(.52,'#1c241d38'); shade.addColorStop(1,'#1c241d00');
+          c.fillStyle=shade; c.fillRect(-1,-1,2,2);
+          c.restore();
+        }
+        const surfaces=[];
+        const vertex=(o,x,y,z)=>[o.x+x*o.w/2,o.y+y*o.h/2,o.z+z*o.d/2];
+        for (const o of model) {
+          const sides=[
+            [[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],
+            [[1,-1,1],[1,-1,-1],[1,1,-1],[1,1,1]],
+            [[-1,1,1],[1,1,1],[1,1,-1],[-1,1,-1]]
+          ];
+          sides.forEach((side,i)=>{
+            const points=side.map(v=>project(vertex(o,...v)));
+            surfaces.push({points,z:points.reduce((s,p)=>s+p[2],0)/4,color:shades[o.material][i]});
+          });
+        }
+        racks.forEach(rack=>{
+          const x=rack.x, y=rack.y, z=rack.z+depth/2+.007;
+          const a=project([x-panelWidth/2,y-.015,z]);
+          const b=project([x+panelWidth/2,y-.015,z]);
+          const d=project([x-panelWidth/2,.295,z]);
+          surfaces.push({z:(a[2]+b[2]+d[2])/3-.015,image:faceTexture(rack,lit),a,b,d});
+        });
+        surfaces.sort((a,b)=>b.z-a.z);
+        for (const item of surfaces) {
+          if (item.image) { drawFace(c,item.image,item.a,item.b,item.d); continue; }
+          c.fillStyle=item.color; c.beginPath();
+          item.points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));
+          c.closePath(); c.fill();
+        }
+        for (const cable of cables) {
+          const points=cable.map(project);
+          c.lineJoin='round';
+          c.lineCap='round';
+          for (const [weight,color] of [[4.7,'#95603a'],[2.7,'#e87500']]) {
+            c.beginPath(); c.moveTo(...points[0].slice(0,2));
+            for (let i=1;i<points.length-1;i++) {
+              const [x,y]=points[i], [nx,ny]=points[i+1];
+              c.quadraticCurveTo(x,y,(x+nx)/2,(y+ny)/2);
+            }
+            c.lineTo(...points.at(-1).slice(0,2));
+            c.strokeStyle=color;
+            c.lineWidth=weight*width/630;
+            c.stroke();
+          }
+        }
+      }
+
+      function setupThree() {
+        if (initialized || !window.THREE) return;
+        initialized=true;
+        const T=window.THREE;
+        try {
+          renderer=new T.WebGLRenderer({canvas:webgl,alpha:true,antialias:true,powerPreference:'low-power'});
+        } catch { return; }
+        renderer.setClearColor(0x000000,0);
+        renderer.outputEncoding=T.sRGBEncoding;
+        scene=new T.Scene();
+        camera=new T.PerspectiveCamera(20,1,.1,100);
+        camera.position.set(...cameraPosition);
+        camera.lookAt(...cameraTarget);
+        scene.add(new T.HemisphereLight(0xfffaf0,0x646e77,1.0));
+        const key=new T.DirectionalLight(0xfff7eb,1.29);
+        key.position.set(-5,8,7);
+        scene.add(key);
+        const fill=new T.DirectionalLight(0xedf5ff,.47);
+        fill.position.set(6,4,-4);
+        scene.add(fill);
+        const cube=new T.BoxGeometry(1,1,1), matrix=new T.Matrix4(), position=new T.Vector3(), scale=new T.Vector3(), rotation=new T.Quaternion();
+        for (const [name,color] of Object.entries(mats)) {
+          const parts=model.filter(part=>part.material===name);
+          if (!parts.length) continue;
+          const group=new T.InstancedMesh(cube,new T.MeshStandardMaterial({color:new T.Color(color).convertSRGBToLinear(),roughness:.65,metalness:.14}),parts.length);
+          parts.forEach(({x,y,z,w,h,d},i)=>{
+            matrix.compose(position.set(x,y,z),rotation,scale.set(w,h,d));
+            group.setMatrixAt(i,matrix);
+          });
+          scene.add(group);
+        }
+
+        const contact=document.createElement('canvas');
+        contact.width=contact.height=96;
+        const shadow=contact.getContext('2d');
+        const falloff=shadow.createRadialGradient(48,48,1,48,48,47);
+        falloff.addColorStop(0,'#15201e52'); falloff.addColorStop(.36,'#15201e3f'); falloff.addColorStop(1,'#15201e00');
+        shadow.fillStyle=falloff; shadow.fillRect(0,0,96,96);
+        const contactTexture=new T.CanvasTexture(contact);
+        const shadowMaterial=new T.MeshBasicMaterial({map:contactTexture,transparent:true,depthWrite:false});
+        for (const rack of racks) {
+          const floor=new T.Mesh(new T.PlaneGeometry(2.46,2.15),shadowMaterial);
+          floor.rotation.x=-Math.PI/2;
+          floor.position.set(rack.x+.08,.008,rack.z+.04);
+          scene.add(floor);
+          const off=new T.CanvasTexture(faceTexture(rack,false)), on=new T.CanvasTexture(faceTexture(rack,true));
+          for (const map of [off,on]) { map.encoding=T.sRGBEncoding; map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()); }
+          faceMaps.push({off,on});
+          const material=new T.MeshBasicMaterial({map:lit?on:off});
+          faceMaterials.push(material);
+          const face=new T.Mesh(new T.PlaneGeometry(panelWidth,rack.y-.31),material);
+          face.position.set(rack.x,(rack.y+.28)/2,rack.z+depth/2+.008);
+          scene.add(face);
+        }
+        const cableMaterial=new T.MeshStandardMaterial({color:new T.Color('#e87500').convertSRGBToLinear(),roughness:.64,metalness:0});
+        for (const points of cables) {
+          const curve=new T.CatmullRomCurve3(points.map(point=>new T.Vector3(...point)));
+          scene.add(new T.Mesh(new T.TubeGeometry(curve,38,.016,8,false),cableMaterial));
+          const plug=new T.Mesh(new T.BoxGeometry(.036,.033,.08),cableMaterial);
+          const [x,y,z]=points[0];
+          plug.position.set(x,y,z+.031);
+          scene.add(plug);
+        }
+        webgl.addEventListener('webglcontextlost',event=>{
+          event.preventDefault();
+          gpuReady=false;
+          stage.classList.remove('ready');
+          paintFallback();
+        });
+        webgl.addEventListener('webglcontextrestored',()=>{
+          gpuReady=true;
+          paintThree();
+        });
+        gpuReady=true;
+        paintThree();
+      }
+
+      function paintThree() {
+        if (!gpuReady || !width || !stageVisible || document.hidden) return;
+        renderer.setPixelRatio(ratio);
+        renderer.setSize(width,height,false);
+        camera.aspect=width/height;
+        camera.fov=2*Math.atan(height/(2*focal))*180/Math.PI;
+        camera.updateProjectionMatrix();
+        renderer.render(scene,camera);
+        stage.classList.add('ready');
+      }
+
+      const ns='http://www.w3.org/2000/svg';
+      function svg(tag, attributes) {
+        const el=document.createElementNS(ns,tag);
+        for (const [key,value] of Object.entries(attributes)) el.setAttribute(key,value);
+        circuit.append(el);
+        return el;
+      }
+      function pad(x,y,r=2.7) { svg('circle',{class:'pad',cx:x,cy:y,r}); }
+      function route(d,secondary=false) { return svg('path',{class:secondary?'trace secondary':'trace',d}); }
+      function drawCircuit() {
+        const page=main.getBoundingClientRect(), deck=stage.getBoundingClientRect();
+        const headings=[...main.querySelectorAll('.chapter h2')];
+        const first=headings[0].getBoundingClientRect(), end=joinButton.getBoundingClientRect();
+        const rail=Math.max(9,first.left-page.left-(innerWidth>870?31:15));
+        const yEnd=end.top-page.top+end.height/2;
+        const rackPorts=cables.map(cable=>{
+          const [x,y]=project(cable.at(-1));
+          return [deck.left-page.left+x,deck.top-page.top+y];
+        });
+        const yTurn=Math.min(hero.offsetHeight-12,Math.max(...rackPorts.map(p=>p[1]))+42);
+        finishJoin();
+        tracePaths.forEach(({path})=>circuitObserver.unobserve(path));
+        visiblePaths.clear();
+        circuit.setAttribute('viewBox',`0 0 ${page.width} ${page.height}`);
+        circuit.replaceChildren();
+        const xEnd=end.left-page.left;
+        const [ax,ay]=rackPorts[0];
+        const bend=Math.max(6,Math.min(22,yTurn-ay-3));
+        mainTrace=route(`M${ax} ${ay} v${Math.max(3,yTurn-ay-bend)} l-${bend} ${bend} H${rail+12} l-12 12 V${yEnd-8} l8 8 H${xEnd}`);
+        pad(ax,ay);
+        tracePaths=[];
+        for (let i=1;i<rackPorts.length;i++) {
+          const [x,y]=rackPorts[i], level=yTurn+11*i;
+          const d=`M${x} ${y} v${Math.max(3,level-y-19)} l-19 19 H${rail+12} l-12 12`;
+          const path=route(d,true);
+          pad(x,y,2.3);
+          const dot=svg('circle',{class:'packet',r:2.7,visibility:'hidden'});
+          tracePaths.push({path,dot,length:path.getTotalLength()});
+          circuitObserver.observe(path);
+        }
+        for (const heading of headings) {
+          const b=heading.getBoundingClientRect();
+          const y=b.top-page.top+Math.min(24,b.height*.49), x=b.left-page.left;
+          route(`M${rail} ${y-8} l8 8 H${x-6}`,true);
+          pad(x-6,y,2.2);
+        }
+        syncPulse();
+      }
+
+      function shouldPulse() {
+        return (stageVisible || visiblePaths.size > 0) && !reduced.matches && !document.hidden;
+      }
+
+      function pulse(now) {
+        pulseFrame=0;
+        if (!shouldPulse()) return;
+        tracePaths.forEach(({path,dot,length},i)=>{
+          const t=((now+950*i)%3200)/3200;
+          dot.setAttribute('visibility',t>.79?'hidden':'visible');
+          const p=path.getPointAtLength(Math.min(1,t/.79)*length);
+          dot.setAttribute('cx',p.x); dot.setAttribute('cy',p.y);
+        });
+        pulseFrame=requestAnimationFrame(pulse);
+      }
+
+      function syncPulse() {
+        if (shouldPulse()) {
+          if (!pulseFrame) pulseFrame=requestAnimationFrame(pulse);
+          return;
+        }
+        cancelAnimationFrame(pulseFrame);
+        pulseFrame=0;
+        tracePaths.forEach(({dot})=>dot.setAttribute('visibility','hidden'));
+      }
+
+      function finishJoin() {
+        cancelAnimationFrame(joinFrame);
+        clearTimeout(joinTimer);
+        joinFrame=0;
+        joinTimer=0;
+        joinSignal?.remove();
+        joinSignal=undefined;
+        joinButton.classList.remove('arrived');
+      }
+
+      function resize() {
+        width=stage.clientWidth; height=stage.clientHeight;
+        ratio=Math.min(devicePixelRatio||1,1.5);
+        focal=Math.min(width/7.44,height/4.95)*distance;
+        fallback.width=Math.round(width*ratio); fallback.height=Math.round(height*ratio);
+        paintFallback(); paintThree(); drawCircuit();
+      }
+
+      function endBoot() {
+        if (lit) return;
+        lit=true;
+        status.hidden=true;
+        removeEventListener('keydown',endBoot,true);
+        removeEventListener('pointerdown',endBoot,true);
+        faceMaterials.forEach((material,i)=>{ material.map=faceMaps[i].on; });
+        paintFallback(); paintThree();
+      }
+      try {
+        if (!reduced.matches && !sessionStorage.getItem('mvjce-rack-boot')) {
+          sessionStorage.setItem('mvjce-rack-boot','1');
+          lit=false;
+          status.hidden=false;
+          addEventListener('keydown',endBoot,true);
+          addEventListener('pointerdown',endBoot,true);
+          setTimeout(endBoot,970);
+        }
+      } catch {}
+
+      const reveal=new IntersectionObserver(entries=>{
+        for (const entry of entries) if (entry.isIntersecting) {
+          if (!reduced.matches) entry.target.classList.add('entered');
+          reveal.unobserve(entry.target);
+        }
+      },{threshold:.18});
+      document.querySelectorAll('.chapter').forEach(section=>reveal.observe(section));
+      const joinObserver=new IntersectionObserver(([entry])=>{
+        if (!entry.isIntersecting || entry.intersectionRatio===0) {
+          finishJoin();
+          return;
+        }
+        if (entry.intersectionRatio<1 || joinPlayed || reduced.matches || document.hidden || !mainTrace) return;
+        joinPlayed=true;
+        joinSignal=svg('circle',{class:'packet',r:3.3,visibility:'hidden'});
+        const started=performance.now();
+        function arrive(now) {
+          const t=Math.min(1,(now-started)/560);
+          const length=mainTrace.getTotalLength();
+          const point=mainTrace.getPointAtLength(length-(1-t)*Math.min(185,length));
+          joinSignal.setAttribute('visibility','visible');
+          joinSignal.setAttribute('cx',point.x);
+          joinSignal.setAttribute('cy',point.y);
+          if (t<1) joinFrame=requestAnimationFrame(arrive);
+          else {
+            finishJoin();
+            joinButton.classList.add('arrived');
+            joinTimer=setTimeout(finishJoin,540);
+          }
+        }
+        joinFrame=requestAnimationFrame(arrive);
+      },{threshold:[0,1]});
+      joinObserver.observe(joinButton);
+      const circuitObserver=new IntersectionObserver(entries=>{
+        for (const {target,isIntersecting,intersectionRatio} of entries) {
+          const visible=isIntersecting && intersectionRatio>0;
+          if (target===stage) {
+            stageVisible=visible;
+            if (stageVisible) paintThree();
+          } else if (tracePaths.some(({path})=>path===target)) {
+            if (visible) visiblePaths.add(target);
+            else visiblePaths.delete(target);
+          }
+        }
+        syncPulse();
+      },{threshold:[0,.001]});
+      circuitObserver.observe(stage);
+      new ResizeObserver(resize).observe(main);
+      reduced.addEventListener('change',()=>{
+        if (reduced.matches) { endBoot(); finishJoin(); }
+        syncPulse();
+      });
+      document.addEventListener('visibilitychange',()=>{
+        if (document.hidden) finishJoin();
+        paintThree();
+        syncPulse();
+      });
+      document.fonts.ready.then(resize);
+      resize();
+      setupThree();
+      if (!initialized) addEventListener('load',setupThree,{once:true});
+    })();
+  </script>
 </body>
 </html>
